@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Dental Health Assistant on 0G Network
 
-## Getting Started
+A complete end-to-end dApp that combines AI dental health assistance with decentralized storage on the 0G Network.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Wallet Connection**: Connect your wallet to interact with the 0G Network
+- **AI Inference**: Ask dental health questions and get AI-powered responses
+- **0G Storage**: All interactions are stored on 0G Storage with verifiable hashes
+- **Secure & Transparent**: All data is cryptographically stored and retrievable
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Architecture
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Frontend (UI)
+- Clean, responsive interface built with Next.js and Tailwind CSS
+- Wallet connection using wagmi
+- Dental question input with response display
+- Storage hash confirmation showing data is saved on 0G
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Backend (API)
+- Server-side API route at `/api/chat` for AI inference
+- Integration with OpenAI API for dental health responses
+- 0G Storage integration via `@0glabs/0g-ts-sdk`
+- Data stored in structured JSON format
 
-## Learn More
+### 0G Network Integration
+- Uses `@0glabs/0g-ts-sdk` for storage operations
+- Stores complete interaction records on 0G Storage
+- Returns cryptographic hashes for verification
+- Data format stored:
+  ```json
+  {
+    "prompt": "<user question>",
+    "response": "<ai answer>",
+    "wallet": "<connected wallet address>",
+    "timestamp": "<unix timestamp>"
+  }
+  ```
 
-To learn more about Next.js, take a look at the following resources:
+## How It Satisfies 0G dApp Requirements
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Blockchain Integration**: Uses 0G Network infrastructure for decentralized storage
+2. **Decentralized Storage**: All data is stored on 0G Storage, ensuring permanence and availability
+3. **Smart Contract Interaction**: Leverages 0G's EVM compatibility (though not directly used in this demo, infrastructure is in place)
+4. **Real-World Use Case**: Provides valuable dental health information using AI
+5. **Complete Flow**: End-to-end process from user input to decentralized storage
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Setup Instructions
 
-## Deploy on Vercel
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. Set up environment variables:
+   ```bash
+   # .env.local
+   OPENAI_API_KEY=your_openai_api_key
+   WALLET_PRIVATE_KEY=your_wallet_private_key_for_storage
+   EVM_RPC_URL=https://evmrpc-testnet.0g.ai
+   ZGS_INDEXER_RPC_URL=https://indexer-storage-testnet-turbo.0g.ai
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+## Environment Variables
+
+- `OPENAI_API_KEY`: Your OpenAI API key for dental health responses
+- `WALLET_PRIVATE_KEY`: Private key for the wallet funding 0G Storage uploads
+- `EVM_RPC_URL`: RPC URL for 0G Network (defaults to testnet)
+- `ZGS_INDEXER_RPC_URL`: Indexer URL for 0G Storage (defaults to testnet)
+
+## Tech Stack
+
+- **Frontend**: Next.js 14+, React, TypeScript
+- **Wallet**: wagmi, viem
+- **AI**: OpenAI GPT-3.5-turbo
+- **Storage**: 0G Network, @0glabs/0g-ts-sdk
+- **Styling**: Tailwind CSS
+
+## Usage
+
+1. Connect your wallet to the 0G Galileo Testnet
+2. Ask a dental health question in the text area
+3. Click "Ask AI Assistant" to get a response
+4. View the AI-generated response
+5. See the confirmation that data was saved on 0G Storage with the storage hash
